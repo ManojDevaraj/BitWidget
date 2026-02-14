@@ -1,0 +1,34 @@
+{
+  "name": "bitcoin-widget",
+  "version": "1.0.0",
+  "description": "Bitcoin Desktop Widget",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+"obfuscate": "javascript-obfuscator renderer.js --output renderer.js --compact true --self-defending true --disable-console-output true",
+    "prebuild": "npm run obfuscate",
+    "build": "npm run prebuild && electron-builder",
+    "dist": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.0.0",
+    "javascript-obfuscator": "^4.0.0"
+  },
+  "build": {
+    "appId": "com.bitcoin.widget",
+    "productName": "BitcoinWidget",
+    "asar": true,
+    "files": [
+      "**/*"
+    ],
+    "directories": {
+      "buildResources": "build"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "buildResources/favicon.ico"
+      
+    }
+  }
+}
